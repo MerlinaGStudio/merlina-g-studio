@@ -1,16 +1,13 @@
-# MERLINA G STUDIO — versión 0.6
+# MERLINA G STUDIO 0.7
 
-## Incluye en esta etapa
-- Importación desde Fotos y Archivos, con vista previa local.
-- Marcar inicio y final de clips desde el punto actual del video.
-- Bandeja de clips con revisión, reordenamiento y eliminación.
-- Texto superpuesto de vista previa.
-- Formato de vista 16:9, 9:16, 1:1 y 4:5.
-- Control de velocidad y volumen de reproducción.
-- Guardar y abrir un archivo de proyecto JSON.
+Actualización web compatible con iPad/iPhone/Android y navegadores de escritorio que admitan las funciones usadas.
 
-## Importante
-Esta versión no exporta todavía un video editado, no une ni renderiza clips y no incluye análisis real de IA. MERLINA AI CLIPS aparece como función en desarrollo. El proyecto JSON guarda los ajustes y marcas, no el archivo de video.
+- Importación local de video desde Fotos o Archivos.
+- Vista previa del video.
+- Análisis preliminar de cambios visuales para sugerir momentos.
+- Selección y revisión de fragmentos con tiempos de inicio y final.
+- Título y guardado de la selección como proyecto JSON.
 
-## Publicación
-En GitHub, abre el repositorio `merlina-g-studio`, elige Add file → Upload files, sube los cinco archivos de este paquete a la raíz, acepta reemplazar los existentes y pulsa Commit changes en la rama main.
+**Limitación importante:** el análisis de esta versión detecta cambios visuales sencillos; no entiende semánticamente escenas, jugadas, victorias ni reacciones. La exportación/unión de clips no está activa todavía. El análisis se realiza en el navegador y no envía el video a un servidor.
+
+Para publicar, reemplaza los archivos del repositorio con los de este paquete y conserva la estructura en la raíz.
