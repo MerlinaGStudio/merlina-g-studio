@@ -1,13 +1,15 @@
-# MERLINA G STUDIO — primera versión web
+# MERLINA G STUDIO — actualización de importación
 
 ## Archivos
-- `index.html`: interfaz inicial y prueba de importación local.
-- `manifest.webmanifest`: configuración de instalación como PWA.
-- `sw.js`: caché básica de la aplicación.
-- `icon.svg`: icono.
+- `index.html`: interfaz con accesos separados para elegir videos desde Fotos y Archivos, y vista previa local.
+- `manifest.webmanifest`: configuración PWA.
+- `sw.js`: caché versión 2 para activar la actualización publicada.
+- `icon.svg`: icono de la aplicación.
 
 ## Publicación
-En GitHub, sube el contenido de esta carpeta a la raíz del repositorio y activa GitHub Pages desde Settings → Pages → Deploy from a branch → main → /(root).
+Sube estos archivos a la raíz del repositorio y confirma los cambios en la rama `main`. GitHub Pages debe publicar desde `main` y la carpeta `/(root)`.
 
-## Estado honesto de esta versión
-Esta entrega es una base instalable para probar Safari y la selección/reproducción local de videos compatibles. No implementa todavía edición real, recorte/exportación, reducción de ruido, subtítulos automáticos ni detección inteligente de mejores momentos. Safari no reproduce todos los contenedores o códecs; para máxima compatibilidad suele ser necesario MP4 con H.264 y AAC.
+## Compatibilidad
+Los selectores permiten elegir videos desde las fuentes que ofrezca el navegador/dispositivo. La reproducción depende del formato y códec; MP4 con H.264 y AAC suele ofrecer la mejor compatibilidad en iPadOS, iOS y Android. Los videos se previsualizan localmente y no se envían a un servidor.
+
+Esta versión implementa importación y vista previa; no incluye todavía edición avanzada, recorte/exportación, subtítulos ni detección automática de momentos.

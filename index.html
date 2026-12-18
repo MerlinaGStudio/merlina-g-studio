@@ -11,61 +11,64 @@
 <style>
 :root{color-scheme:dark;--bg:#08090d;--panel:#141720;--gold:#d7ad52;--muted:#a5a8b1}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#20202a 0,#08090d 55%);color:#f5f5f7;font:16px system-ui,-apple-system,sans-serif;min-height:100vh}
-main{max-width:900px;margin:auto;padding:28px 18px 48px}
-header{text-align:center;padding:30px 12px 22px}
+main{max-width:900px;margin:auto;padding:28px 18px 48px}header{text-align:center;padding:30px 12px 22px}
 .logo{width:68px;height:68px;margin:auto auto 12px;border:1px solid #8d6c2d;border-radius:18px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:27px;box-shadow:0 0 28px #d7ad5222}
-h1{font-size:clamp(25px,6vw,38px);letter-spacing:1px;margin:0;color:var(--gold)}
-.sub{color:var(--muted);margin:8px 0}
+h1{font-size:clamp(25px,6vw,38px);letter-spacing:1px;margin:0;color:var(--gold)}.sub{color:var(--muted);margin:8px 0}
 .card{background:linear-gradient(145deg,#171b25,#10131a);border:1px solid #353744;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 10px 30px #0005}
 h2{font-size:18px;margin:0 0 12px}.hint{color:var(--muted);font-size:14px;line-height:1.5}
-button,.filelabel{display:inline-block;background:linear-gradient(135deg,#e3bf70,#a77a2e);color:#17120a;border:0;border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;cursor:pointer}
-input[type=file]{display:none}video{width:100%;max-height:55vh;background:#050608;border-radius:12px;margin-top:12px}
-.status{padding:12px;border-radius:10px;background:#0b0e14;color:#d9dbe1;margin-top:12px;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.pill{display:inline-block;border:1px solid #6c552c;color:#e5c47b;border-radius:99px;padding:5px 10px;font-size:12px}
-footer{text-align:center;color:#777e8c;font-size:12px;padding:20px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.pick{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:linear-gradient(135deg,#e3bf70,#a77a2e);color:#17120a;border:0;border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;cursor:pointer;text-align:center}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}video{width:100%;max-height:55vh;background:#050608;border-radius:12px;margin-top:12px}
+.status{padding:12px;border-radius:10px;background:#0b0e14;color:#d9dbe1;margin-top:12px;font-size:14px;line-height:1.45}.pill{display:inline-block;border:1px solid #6c552c;color:#e5c47b;border-radius:99px;padding:5px 10px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}footer{text-align:center;color:#777e8c;font-size:12px;padding:20px}
+@media(max-width:520px){.actions{display:grid;grid-template-columns:1fr}.pick{width:100%}}
 </style>
 </head>
 <body>
 <main>
-<header>
-<div class="logo">MG</div>
-<h1>MERLINA G STUDIO</h1>
-<p class="sub">Tu espacio creativo gamer</p>
-<span class="pill">PRIMERA VERSIÓN WEB</span>
-</header>
+<header><div class="logo">MG</div><h1>MERLINA G STUDIO</h1><p class="sub">Tu espacio creativo gamer</p><span class="pill">IMPORTACIÓN DE VIDEO</span></header>
 <section class="card">
 <h2>Importar una grabación</h2>
-<p class="hint">Selecciona un video desde Fotos o Archivos. La reproducción depende de que Safari admita el formato y el códec del archivo. El video permanece en tu dispositivo: esta página no lo sube a ningún servidor.</p>
-<label class="filelabel" for="videoFile">Elegir video</label>
-<input id="videoFile" type="file" accept="video/*,.mp4,.mov,.m4v,.webm,.3gp,.mkv,.avi,.mpeg,.mpg">
-<video id="player" controls playsinline hidden></video>
-<div id="status" class="status" role="status">Esperando tu video…</div>
+<p class="hint">Elige de dónde quieres traer tu video. En iPad y iPhone, el selector puede ofrecer Fotos, Fototeca o Explorar/Archivos según la versión de iPadOS y el navegador. Las grabaciones de pantalla guardadas como video también se pueden seleccionar.</p>
+<div class="actions">
+<button class="pick" id="photosBtn" type="button">Elegir desde Fotos</button>
+<button class="pick" id="filesBtn" type="button">Elegir desde Archivos</button>
+</div>
+<input id="photosInput" type="file" accept="video/*,.mp4,.mov,.m4v,.webm,.3gp,.mkv,.avi,.mpeg,.mpg">
+<input id="filesInput" type="file" accept="video/*,.mp4,.mov,.m4v,.webm,.3gp,.mkv,.avi,.mpeg,.mpg">
+<video id="player" controls playsinline preload="metadata" hidden></video>
+<div id="status" class="status" role="status" aria-live="polite">Esperando tu video…</div>
 </section>
 <section class="grid">
-<div class="card"><h2>Editor gamer</h2><p class="hint">Esta primera publicación prepara la instalación y prueba la importación. Los cortes, pistas, efectos y exportación real aún están pendientes de desarrollo.</p></div>
+<div class="card"><h2>Editor gamer</h2><p class="hint">Esta versión prueba la importación y vista previa local. Los cortes, pistas, efectos y exportación real requieren desarrollo adicional.</p></div>
 <div class="card"><h2>MERLINA AI CLIPS</h2><p class="hint">La detección automática de jugadas, momentos graciosos y reacciones será una función posterior; todavía no está activa.</p></div>
-<div class="card"><h2>Uso sin conexión</h2><p class="hint">La aplicación puede guardar su estructura básica para abrirse sin conexión después de la primera carga. El procesamiento de video tiene límites en iPadOS.</p></div>
+<div class="card"><h2>Privacidad</h2><p class="hint">El video se procesa localmente en el navegador y no se sube a un servidor desde esta página.</p></div>
 </section>
 <footer>MERLINA G STUDIO · Proyecto personal</footer>
 </main>
 <script>
-const input=document.getElementById('videoFile'), video=document.getElementById('player'), status=document.getElementById('status');
+const video=document.getElementById('player');
+const statusBox=document.getElementById('status');
+const photosInput=document.getElementById('photosInput');
+const filesInput=document.getElementById('filesInput');
 let currentUrl=null;
-input.addEventListener('change',()=>{
+document.getElementById('photosBtn').addEventListener('click',()=>photosInput.click());
+document.getElementById('filesBtn').addEventListener('click',()=>filesInput.click());
+function loadVideo(input){
  const file=input.files && input.files[0];
- if(!file){status.textContent='No se seleccionó ningún archivo.';return;}
- if(!file.type.startsWith('video/') && !/\.(mp4|mov|m4v|webm|3gp|mkv|avi|mpeg|mpg)$/i.test(file.name)){
-   status.textContent='El archivo no parece ser un video compatible.';return;
- }
- if(currentUrl) URL.revokeObjectURL(currentUrl);
- currentUrl=URL.createObjectURL(file);video.src=currentUrl;video.hidden=false;
- status.textContent='Video seleccionado: '+file.name+' · '+(file.size/1048576).toFixed(1)+' MB. Si no se reproduce, puede usar un códec no compatible con Safari.';
- video.onerror=()=>status.textContent='Safari no pudo reproducir este archivo. Puede necesitar convertirse a MP4 (H.264 + AAC).';
- video.onloadedmetadata=()=>status.textContent='Video cargado correctamente · '+Math.round(video.duration)+' segundos.';
-});
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){
- window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+ if(!file){statusBox.textContent='No se seleccionó ningún video.';return;}
+ const looksLikeVideo=(file.type && file.type.startsWith('video/')) || /\.(mp4|mov|m4v|webm|3gp|mkv|avi|mpeg|mpg)$/i.test(file.name);
+ if(!looksLikeVideo){statusBox.textContent='El archivo seleccionado no parece ser un video. Elige un archivo de video.';input.value='';return;}
+ if(currentUrl)URL.revokeObjectURL(currentUrl);
+ currentUrl=URL.createObjectURL(file);
+ video.pause();video.removeAttribute('src');video.load();video.src=currentUrl;video.hidden=false;
+ statusBox.textContent='Video seleccionado: '+file.name+' · '+(file.size/1048576).toFixed(1)+' MB. Preparando vista previa…';
+ video.onloadedmetadata=()=>{statusBox.textContent='Video cargado · '+(Number.isFinite(video.duration)?Math.round(video.duration)+' segundos':'duración no disponible')+'. Pulsa reproducir.';};
+ video.onerror=()=>{statusBox.textContent='El archivo se seleccionó, pero el navegador no puede reproducir su formato o códec. Prueba un MP4 con video H.264 y audio AAC.';};
+ input.value='';
 }
+photosInput.addEventListener('change',()=>loadVideo(photosInput));
+filesInput.addEventListener('change',()=>loadVideo(filesInput));
+window.addEventListener('beforeunload',()=>{if(currentUrl)URL.revokeObjectURL(currentUrl);});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
