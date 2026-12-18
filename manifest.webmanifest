@@ -1,11 +1,16 @@
 {
   "name": "MERLINA G STUDIO",
-  "short_name": "Merlina Studio",
+  "short_name": "MERLINA G",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#08090d",
   "theme_color": "#08090d",
-  "description": "Espacio de edición gamer de MerlinaG.",
-  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
