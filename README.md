@@ -1,13 +1,14 @@
-# MERLINA G STUDIO 0.7
+# MERLINA G STUDIO 0.8
 
-Actualización web compatible con iPad/iPhone/Android y navegadores de escritorio que admitan las funciones usadas.
+Aplicación web para importar videos, revisar momentos sugeridos y organizar clips en iPad/iPhone, Android y escritorio.
 
-- Importación local de video desde Fotos o Archivos.
+- Importación local desde Fotos o Archivos.
 - Vista previa del video.
-- Análisis preliminar de cambios visuales para sugerir momentos.
-- Selección y revisión de fragmentos con tiempos de inicio y final.
-- Título y guardado de la selección como proyecto JSON.
+- Análisis preliminar de cambios visuales para sugerir momentos; no es reconocimiento semántico de jugadas o escenas.
+- Selección de fragmentos y edición de sus tiempos.
+- Exportación individual de clips como archivo de video mediante las capacidades de grabación del navegador (MP4 o WebM, según compatibilidad).
+- Guardado de la selección como proyecto JSON.
 
-**Limitación importante:** el análisis de esta versión detecta cambios visuales sencillos; no entiende semánticamente escenas, jugadas, victorias ni reacciones. La exportación/unión de clips no está activa todavía. El análisis se realiza en el navegador y no envía el video a un servidor.
+**Compatibilidad:** la exportación depende de MediaRecorder y canvas.captureStream del navegador. El audio se incorpora cuando el navegador permite capturar la pista de audio del video; si no, el clip exportado puede quedar sin audio. En iPad, el navegador puede descargar el archivo o mostrar opciones para guardarlo/compartirlo.
 
-Para publicar, reemplaza los archivos del repositorio con los de este paquete y conserva la estructura en la raíz.
+El video se procesa localmente en el navegador; esta versión no sube grabaciones a un servidor.
