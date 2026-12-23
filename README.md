@@ -1,4 +1,4 @@
-# MERLINA G STUDIO 0.8
+# MERLINA G STUDIO 2.7
 
 Aplicación web para importar videos, revisar momentos sugeridos y organizar clips en iPad/iPhone, Android y escritorio.
 
@@ -6,9 +6,10 @@ Aplicación web para importar videos, revisar momentos sugeridos y organizar cli
 - Vista previa del video.
 - Análisis preliminar de cambios visuales para sugerir momentos; no es reconocimiento semántico de jugadas o escenas.
 - Selección de fragmentos y edición de sus tiempos.
-- Exportación individual de clips como archivo de video mediante las capacidades de grabación del navegador (MP4 o WebM, según compatibilidad).
+- Exportación de clips individuales y montajes.
+- Normalización final de las exportaciones a MP4 con H.264 Main, YUV420P, AAC-LC, 30 FPS y metadatos optimizados para reproducción progresiva (fast start).
 - Guardado de la selección como proyecto JSON.
 
-**Compatibilidad:** la exportación depende de MediaRecorder y canvas.captureStream del navegador. El audio se incorpora cuando el navegador permite capturar la pista de audio del video; si no, el clip exportado puede quedar sin audio. En iPad, el navegador puede descargar el archivo o mostrar opciones para guardarlo/compartirlo.
+**Compatibilidad:** la captura inicial sigue usando MediaRecorder y canvas.captureStream del navegador. Antes de ofrecer el archivo para guardar, la aplicación ejecuta una conversión local con FFmpeg WebAssembly para normalizar el contenedor y los códecs. La primera exportación necesita conexión para descargar desde jsDelivr el motor FFmpeg y su núcleo WebAssembly (aprox. 30 MB); el video de origen se procesa dentro del navegador y no se envía a un servidor de MERLINA G STUDIO. La conversión puede requerir bastante memoria y tiempo en iPad, especialmente con videos largos o resoluciones altas.
 
-El video se procesa localmente en el navegador; esta versión no sube grabaciones a un servidor.
+**Estado de validación:** la configuración H.264 Main + AAC se probó manualmente con un archivo de 41,6 segundos y se importó correctamente en el editor de TikTok. La integración FFmpeg de esta rama todavía necesita una prueba completa en iPad y validación de compilación/despliegue antes de considerarse publicada.
